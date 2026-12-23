@@ -1,0 +1,27 @@
+paper_claim	paper_section	lean_declaration	scope_class	scope_notes	comparator
+Theorem 1.1: K* >= sqrt(Lambda) = 1.15598372919... for an explicit rational number Lambda, K* > 1.1559837, and K(d) > 1.1559837 for all large d. Section 1: K* is the best constant in Smale's inequality for all polynomials P of degree at least 2 and all points z with P'(z) not 0	Section 1	Smale.theorem_1_1	PROVED	No hypothesis. The paper says that its proof gives no number for 'all large d'.	yes
+Theorem 2.2 (Jatar and Ng): for every admissible pair (W, B) and every A < 1/B(0) there is a polynomial p in some P_d with m(p) > A, so K* >= 1/B(0)	Section 2	Smale.theorem_2_2	PROVED	A theorem of Jatar and Ng. The proof in Lean is ours.	yes
+Remark 2.3 (Jatar and Ng): K* is the supremum over k of sigma_k, the supremum of 1/B(0) over the admissible pairs with deg B <= k	Section 2	Smale.remark_2_3	PROVED	A theorem of Jatar and Ng. The proof in Lean is ours. It uses a modified copy of a proof of the Riemann mapping theorem by Yury Kudryashov (Smale/Vendor/RiemannMap.lean).	yes
+Theorem 5.1: the explicit pair (W, B) from a polynomial Q of degree 18 with the thirteen printed numbers is admissible, deg B = 2, and 1/B(0)^2 = J(a_1, b) J(a_2, b) = Lambda	Section 5	Smale.theorem_5_1	PROVED	No hypothesis. The polynomials G and Q are said to exist. Their coefficients are in the library.	yes
+Section 1: from P and z with P'(z) not 0 to p in P_d	Section 1	Smale.sec1_normalize	PROVED	Not compared. 	no
+Section 1: for d >= 2, K(d) is the best constant for degree d	Section 1	Smale.sec1_best_constant	PROVED	Not compared. 	no
+Lemma 3.1: the pair built from a polynomial Q is admissible, with deg B = k and 1/B(0)^2 = prod J(a_j, b)	Section 3	Smale.lem_3_1	PROVED	Not compared. Under the conditions of the lemma, among them Q(b) = 0 and that H is univalent.	no
+Section 4, Dieudonne's criterion: if no P_c has a zero in the disk, H is univalent there	Section 4	Smale.sec4_dieudonne_any	PROVED	Not compared. A theorem of Dieudonne (1931). The proof in Lean is ours.	no
+Lemma 4.1: if H' has no zero in the closed disk and no P_c has a zero on the circle, H is univalent in the disk	Section 4	Smale.lem_4_1	PROVED	Not compared. 	no
+Lemma 4.2, first part (Schur and Cohn): f and Tf have the same zeros on the circle and the same number of zeros in the disk	Section 4	Smale.lem_4_2_a	PROVED	Not compared. 	no
+Lemma 4.2, second part: if all numbers delta_j are positive, f has no zero in the closed disk	Section 4	Smale.lem_4_2_b	PROVED	Not compared. 	no
+Lemma 4.3: the facts (D), (C), (R) and (S) imply that the pair is admissible, and K* >= prod J(a_j, b)^(1/2)	Section 4	Smale.lem_4_3	PROVED	Not compared. The four facts are the conditions of the lemma.	no
+Section 5: the linear system for the coefficients of G has exactly one solution	Section 5	Smale.sec5_G_unique	PROVED	Not compared. 	no
+Section 5: the properties of Q, V and H	Section 5	Smale.sec5_Q	PROVED	Not compared. 	no
+Section 5: the seventeen critical points of Q, counted with multiplicity	Section 5	Smale.sec5_crit_points	PROVED	Not compared. 	no
+The image of the unit circle under H is a simple curve, and H' has no zero on the circle	Section 5	Smale.Curve.curve_simple	PROVED	Not compared. Lean's kernel checks it with integers. This step takes the place of the resultant in the paper.	no
+Theorem 5.1, fact (C): V has no zero in the closed disk	Section 5	Smale.condC_V	PROVED	Not compared. In another way than in the paper: from the zeros of V.	no
+Theorem 5.1, fact (R): the resultant of P_c and P_c* is not 0 for c in [-1, 1]	Section 5	Smale.condR_proved	PROVED	Not compared. In another way than in the paper: from the zeros of P_c, by Curve.curve_simple.	no
+Theorem 5.1, fact (S): H' has no zero in the closed disk	Section 5	Smale.condS_proved	PROVED	Not compared. In another way than in the paper: the case c = 1.	no
+Theorem 5.1 with the four facts (D), (C), (R) and (S)	Section 5	Smale.thm_5_1	PROVED	Not compared. 	no
+Remark 5.2: all zeros of V, of H' and of the P_c lie outside the closed disk	Section 5	Smale.rem_5_2_zeros_outside	PROVED	Not compared. The numerical margins are not formalized.	no
+Lemma 5.3 (Crane): K(d + 1) >= K(d)	Section 5	Smale.lem_5_3	PROVED	Not compared. A theorem of Crane. The proof in Lean is ours.	no
+Corollary 5.4: K(d) > 1.1559837 for all large d	Section 5	Smale.cor_5_4	PROVED	Not compared. 	no
+Remark 5.2: the numerical margins	Section 5		NOT FORMALIZED	Numerical values in a remark.	no
+Theorem 5.1, proof: the Schur-Cohn numbers and the resultant as a polynomial of degree 578	Section 5		NOT FORMALIZED	The facts (C), (R) and (S) that they show are proved in another way.	no
+Introduction: upper bounds for K(d) and the polynomial of Adamczewski and Colbrook	Section 1		NOT FORMALIZED	Results of others that the proofs do not use.	no
