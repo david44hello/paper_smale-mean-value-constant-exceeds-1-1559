@@ -1,0 +1,167 @@
+version: v0.4
+project:
+  name: >-
+    Smale's mean value constant (1981) exceeds 1.1559
+  description: >-
+    Four compared theorems of the paper: Theorems 1.1, 2.2 and 5.1 and Remark 2.3. No theorem has a hypothesis
+    from the literature or from a computation. P_d is the set of polynomials p of degree d with p(0) = 0 and
+    p'(0) = 1, m(p) is the least |p(b)|/|b| over the critical points b of p, K(d) is the supremum of m(p) over
+    P_d, and K* is the supremum of K(d) over d >= 2. An admissible pair (W, B) is a univalent function W on
+    the unit disk with W(0) = 0 and W'(0) = 1 and a finite Blaschke product B with B(0) > 0 such that (WB)'
+    has no zero in the disk. (Theorem 1.1) A real number K satisfies |(P(z) - P(w))/(z - w)| <= K |P'(z)| for
+    every polynomial P of degree at least 2, every z with P'(z) not 0 and some critical point w of P if and
+    only if K* <= K. And K* >= sqrt(L) for an explicit rational number L with sqrt(L) = 1.15598372919..., so
+    K* > 1.1559837, and K(d) > 1.1559837 for all large d. (Theorem 2.2, Jatar and Ng) For every admissible
+    pair and every A < 1/B(0) there is a polynomial p in some P_d, d >= 2, with m(p) > A, so K* >= 1/B(0).
+    (Remark 2.3, Jatar and Ng) K* is the supremum over k of sigma_k, where sigma_k is the supremum of 1/B(0)
+    over the admissible pairs with deg B <= k. (Theorem 5.1) For thirteen explicit Gaussian rationals b, a_1,
+    a_2, rho_1, ..., rho_10 there are a monic quadratic polynomial G and a monic polynomial Q of degree 18
+    with Q' = 18 (z - 1)^5 G(z) prod (z - rho_j) and Q(b) = Q(a_1) = Q(a_2) = 0, and the pair that Lemma 3.1
+    builds from them is admissible with deg B = 2 and 1/B(0)^2 = J(a_1, b) J(a_2, b) = L. (In the library, not
+    compared) Lemmas 3.1, 4.1, 4.2, 4.3 and 5.3, Corollary 5.4, Dieudonne's criterion, and the facts (D), (C),
+    (R) and (S) of Theorem 5.1. The facts (C), (R) and (S) are proved in another way than in the paper. For
+    (R) and (S) Lean's kernel checks with integers that the image of the unit circle under the polynomial H is
+    a simple curve. (C) follows from the ten numbers rho_j and the two zeros of G.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.CV]
+  msc2020: [30C10, 30C15, 30C45, 30J10]
+sources:
+- title: "Smale's mean value constant (1981) exceeds 1.1559"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.23731800
+  type: paper
+  location: https://doi.org/10.5281/zenodo.23731800
+  relationship: formalizes
+  note: >-
+    Preprint, first version October 29, 2026. The formalization covers all numbered theorems, lemmas and
+    corollaries and Remark 2.3, with the numbers of version 4.
+- title: "Smale's mean value constant and admissible univalent Blaschke pairs"
+  authors: [Aneesh Jatar, Tuen Wai Ng]
+  id: arXiv:2610.21472
+  type: paper
+  location: https://arxiv.org/abs/2610.21472
+  relationship: background
+  note: >-
+    Theorem 2.2 and Remark 2.3 are theorems of this preprint. They are proved here and not assumed.
+- title: "The fundamental theorem of algebra and complexity theory"
+  authors: [Steve Smale]
+  id: 10.1090/S0273-0979-1981-14858-8
+  type: article
+  location: https://doi.org/10.1090/S0273-0979-1981-14858-8
+  relationship: background
+  note: >-
+    Bulletin of the American Mathematical Society (N.S.) 4 (1981), 1-36. The mean value problem.
+- title: "Extremal polynomials in Smale's mean value conjecture"
+  authors: [Edward Crane]
+  id: 10.1007/BF03321121
+  type: article
+  location: https://doi.org/10.1007/BF03321121
+  relationship: background
+  note: >-
+    Computational Methods and Function Theory 6 (2006), 145-163. Lemma 5.3 is from this article. It is proved here.
+- title: "Recherches sur quelques problèmes relatifs aux polynômes et aux fonctions bornées d'une variable complexe"
+  authors: [Jean Dieudonné]
+  id: 10.24033/asens.812
+  type: article
+  location: https://doi.org/10.24033/asens.812
+  relationship: background
+  note: >-
+    Annales scientifiques de l'École Normale Supérieure (3) 48 (1931), 247-358. The criterion for univalence in
+    Section 4. It is proved here.
+related_formalizations:
+- id: https://github.com/leanprover-community/mathlib4/pull/33505
+  relationship: builds-on
+  note: >-
+    The Riemann mapping theorem by Yury Kudryashov, an open pull request to Mathlib. Smale/Vendor/RiemannMap.lean is a
+    modified copy of it, with a list of the changes. Remark 2.3 uses it.
+- id: https://github.com/tadamcz/mean-value-problem
+  relationship: other
+  note: >-
+    A machine-written Lean proof that Smale's conjecture with K = 1 is false, published by Tom Adamczewski. The paper
+    cites it. Nothing of it is used here.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Smale's mean value constant (1981) exceeds 1.1559
+  abstract: >-
+    Smale proved in 1981 that for every complex polynomial P of degree at least 2 and every z with P'(z) not 0
+    some critical point w of P satisfies |P(z) - P(w)| <= K |z - w| |P'(z)| with K = 4, and conjectured K = 1.
+    The best constant K* is Smale's mean value constant. The conjecture is false, and Jatar and Ng proved K* >
+    1.1018. The paper proves K* > 1.1559837. It constructs an explicit pair of a univalent function W on the
+    unit disk and a Blaschke product B of degree two such that (WB)' has no zero in the disk, and Jatar and Ng
+    showed that every such pair gives K* >= 1/B(0). This entry formalizes the paper without any hypothesis,
+    including the theorem of Jatar and Ng. That W is univalent is a computation, and Lean's kernel checks it
+    with integers: the image of the unit circle is a simple curve.
+status:
+  completeness: complete
+  scope: >-
+    Theorems 1.1, 2.2 and 5.1 and Remark 2.3 are compared. Theorem 5.1 is compared for the pair (W, B). The
+    four facts (D), (C), (R) and (S), which the paper states with it, are proved in the library. The library
+    also proves the other numbered lemmas and corollaries of the paper: Lemmas 3.1, 4.1, 4.2, 4.3 and 5.3 and
+    Corollary 5.4. There is no hypothesis from the literature or from a computation. Not formalized are,
+    besides small remarks, the numerical margins in Remark 5.2, the Schur-Cohn numbers and the resultant of
+    degree 578 as the paper computes them, the number of digits of the coefficients of G, and in the
+    introduction the history and the bounds and examples of other authors. CLAIM_MAP.tsv and WHAT_TO_READ.md
+    give the details.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The facts (C), (R) and (S) in the proof of Theorem 5.1 are proved in another way than in the paper. The
+    paper computes Schur-Cohn numbers and a resultant of degree 578. Lean's kernel checks that the image of
+    the unit circle under H is a simple curve and that one Dieudonne polynomial has no zero in the disk, and
+    (R) and (S) follow. (C) follows from the ten numbers rho_j and the two zeros of G. The suprema K(d), K*
+    and sigma_k are extended real numbers. Theorem 5.1 says that polynomials G and Q with the properties of
+    the paper exist, their coefficients are in the library. In Theorem 1.1 the sentence of Section 1 that K*
+    is the best constant in Smale's inequality is stated, too.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: Smale
+  statements:
+  - source: "Theorem 1.1: K* >= sqrt(Lambda) = 1.15598372919... for an explicit rational number Lambda, K* > 1.1559837, and K(d) > 1.1559837 for all large d. Section 1: K* is the best constant in Smale's inequality for all polynomials and all points. Proved."
+    lean: Smale.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2.2 (Jatar and Ng): for every admissible pair (W, B) and every A < 1/B(0) there is a polynomial p in some P_d with m(p) > A, so K* >= 1/B(0). Proved."
+    lean: Smale.theorem_2_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Remark 2.3 (Jatar and Ng): K* is the supremum over k of sigma_k, the supremum of 1/B(0) over the admissible pairs with deg B <= k. Proved."
+    lean: Smale.remark_2_3
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5.1: the explicit pair (W, B) from a polynomial Q of degree 18 with the thirteen printed numbers is admissible, deg B = 2, and 1/B(0)^2 = J(a_1, b) J(a_2, b) = Lambda. Proved."
+    lean: Smale.theorem_5_1
+    module: RegistryChallenge
+    status: proved
