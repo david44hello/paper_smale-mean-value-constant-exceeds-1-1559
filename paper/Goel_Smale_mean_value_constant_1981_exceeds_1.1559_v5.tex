@@ -3,7 +3,11 @@
 \usepackage{amssymb,amsmath,booktabs,array}
 \usepackage[margin=1in]{geometry}
 \usepackage{tikz}
-\usetikzlibrary{shapes.misc,patterns}
+\usetikzlibrary{shapes.misc,patterns,shapes.geometric}
+\definecolor{openK}{gray}{0.92}
+\definecolor{ruledBefore}{RGB}{236,170,166}
+\definecolor{ruledNow}{RGB}{194,44,40}
+\definecolor{holdsK}{RGB}{32,215,72}
 \usepackage[export]{adjustbox}
 \usepackage{graphicx}
 \usepackage{hyperref}
@@ -23,7 +27,7 @@
 
 \title{Smale's mean value constant (1981) exceeds 1.1559}
 \author{Dave Goel}\date{}
-\dedicatory{\upshape\small \href{https://doi.org/10.5281/zenodo.23731801}{October 29, 2026, 03:50 UTC}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/UQPGO.WFRKR}{mathpreprints.org/UQPGO.WFRKR}}
+\dedicatory{\upshape\small \href{https://doi.org/10.5281/zenodo.23731801}{October 28, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/UQPGO.WFRKR}{mathpreprints.org/UQPGO.WFRKR}}
 
 \usepackage{enumitem}
 \usepackage{xurl}
@@ -31,40 +35,67 @@
 \begin{document}
 
 \begin{abstract}
-We prove that Smale's mean value constant exceeds $1.1559837$, improving the bound $1.1018$ of Jatar and Ng. Smale proved in
-1981 that for every complex polynomial $P$ of degree at least $2$ and every point $z$ with $P'(z)\neq0$, some critical point
-$\zeta$ of $P$ satisfies $|P(z)-P(\zeta)|\le K\,|z-\zeta|\,|P'(z)|$ with $K=4$, and he conjectured that $K=1$ suffices. The best
-constant $K^*$ is called Smale's mean value constant. Smale's conjecture is false: a proof that $K^*>1$ appeared in 2026. Jatar and Ng showed that every pair $(W,B)$ of a
-normalized univalent map $W$ of the unit disk and a finite Blaschke product $B$ with $B(0)>0$, such that $(WB)'$ has no zero in
-the disk, gives $K^*\ge1/B(0)$. We
-construct such a pair explicitly, with $B$ of degree two, from a polynomial of degree $18$ with Gaussian rational coefficients, and
-we verify the required properties by a computation in exact arithmetic. Since the best constant $K(d)$ for degree $d$ is nondecreasing
-in $d$ (Crane), $K(d)$ also exceeds $1.1559837$ for all large $d$.\footnotemark[2]
+Smale's mean value constant $K^*$ is the smallest number $K$ such that, for every complex polynomial $P$ of degree at least $2$ and
+every point $z$ with $P'(z)\neq0$, some critical point $\zeta$ of $P$ satisfies $|P(z)-P(\zeta)|\le K\,|z-\zeta|\,|P'(z)|$. We prove
+that $K^*>1.1559837$; the best bound proved before, $K^*>1.1018$, is due to Jatar and Ng. The best constant for polynomials of degree $d$ also
+exceeds $1.1559837$, for all large $d$. We use the criterion of Jatar and Ng: $K^*\ge1/B(0)$ whenever $W$ is an injective holomorphic
+function on the unit disk with $W(0)=0$, $B$ is a finite product of automorphisms of the disk with $B(0)>0$, and the derivative of
+$WB$ has no zero in the disk. We construct such a pair explicitly, with two factors in $B$, from a polynomial of degree $18$, and we
+verify the required properties in exact arithmetic. In a later paper, the author proved that $K^*$ equals $4$ exactly.\footnotemark[2]
 \end{abstract}
 
 \subjclass[2020]{Primary 30C10; Secondary 30C15, 30C45, 30J10}
 \keywords{Smale's mean value conjecture, univalent functions, Blaschke products}
 
 \maketitle
+\thispagestyle{empty}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_smale-mean-value-constant-exceeds-1-1559/tree/main/timestamps}{timestamp proofs} on GitHub):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-10-29, 03:50 UTC} --- v1.90: \href{https://doi.org/10.5281/zenodo.23731801}{doi:10.5281/zenodo.23731801} (latest \href{https://doi.org/10.5281/zenodo.23731800}{23731800})
 \item \textbf{2026-11-10, 02:28 UTC} --- v3.81: \href{https://doi.org/10.5281/zenodo.24096098}{doi:10.5281/zenodo.24096098} $\cdot$ \href{https://hexagonmath.org/2611.00258}{Hexagon 2611.00258}
-\item \textbf{2026-12-22, 17:10 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25536221}{doi:10.5281/zenodo.25536221} $\cdot$ \href{https://github.com/david44hello/paper_smale-mean-value-constant-exceeds-1-1559/tree/v4}{GitHub v4}
+\item \textbf{2026-12-22, 17:04 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25536221}{doi:10.5281/zenodo.25536221} $\cdot$ \href{https://github.com/david44hello/paper_smale-mean-value-constant-exceeds-1-1559/tree/v4}{GitHub v4}
+\item \textbf{2026-12-24, 04:18 UTC} --- v5: \href{https://doi.org/10.5281/zenodo.25586775}{doi:10.5281/zenodo.25586775} $\cdot$ \href{https://github.com/david44hello/paper_smale-mean-value-constant-exceeds-1-1559/tree/v5}{GitHub v5}
 \end{itemize}
 Expanded version, with further results~\cite{GoelLong}, first public 2026-10-24, 05:30 UTC: \url{https://doi.org/10.5281/zenodo.23597020}
 
 \noindent Repository with the programs and data of Section~\ref{sec:pair}: \url{https://github.com/david44hello/papers_supporting_materials/tree/smale-mean-value-constant-v2.90/smale-mean-value-constant}}
-\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/papers_supporting_materials/tree/smale-mean-value-constant-v2.90/smale-mean-value-constant/lean} (checked with \texttt{lake comparator} using Lean's own kernel). 84 of 90 checked statements are proved unconditionally (all numbered theorems, lemmas, and corollaries, the resultant condition of Theorem~5.1 by a method other than the printed one, and steps and remarks from the text, of which four start from that resultant condition and six concern an earlier text), and 6 are proved from three inputs (the last step of the printed resultant check and second versions of Theorems~1.1 and~5.1 and Corollary~5.4 from the computer check in the proof of~Theorem~5.1, and two remarks in Section~1 from Smale's theorem with $K=4$~\cite{Smale1981} and from the polynomial of Adamczewski and Colbrook~\cite{AdamczewskiColbrook2026}) passed as theorem inputs (not formalized in Lean, and not custom Lean axioms).}
+\footnotetext[2]{\raggedright Lean~4 source: \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\tiny}\url{https://github.com/david44hello/paper_smale-mean-value-constant-exceeds-1-1559/tree/main/lean}}
 \setcounter{footnote}{2}
-
-{\footnotesize\leftskip=3pc\rightskip=3pc\noindent\textbf{AI Disclosure.} This work was done overwhelmingly by AI models and supervised by the author. The models were
-Anthropic's Claude and OpenAI's ChatGPT. The author takes full responsibility for the paper.\par}
 
 \section{Introduction}\label{sec:intro}
 
-We prove that Smale's mean value constant $K^*$, defined below, exceeds $1.1559837$. The best lower bound proved before was
-$1.1018$, due to Jatar and Ng~\cite{JatarNg2026b}.
+Smale's mean value constant $K^*$ is the smallest number $K$ with the following property: for every complex polynomial $P$ of degree
+at least $2$ and every point $z$ with $P'(z)\neq0$, some critical point $\zeta$ of $P$ (a zero of $P'$) satisfies
+$|P(z)-P(\zeta)|\le K\,|z-\zeta|\,|P'(z)|$. We prove that $K^*>1.1559837$. The best lower bound proved before was
+$K^*>1.1018$, due to Jatar and Ng~\cite{JatarNg2026b}. After the first version of this paper, the author proved that
+$K^*=4$~\cite[Thm.~1.1]{GoelK4}.
+
+\begin{figure}[t!]
+\centering
+\begin{tikzpicture}[x=2.6cm,y=0.8cm,font=\small]
+  \foreach \yy in {2.5,1.25,0} {
+    \fill[openK] (1,\yy) rectangle (4,\yy+0.6);
+    \fill[ruledBefore] (1,\yy) rectangle (1.1018586,\yy+0.6);
+  }
+  \fill[ruledNow] (1.1018586,1.25) rectangle (1.1559837,1.85);
+  \fill[ruledBefore] (1,0) rectangle (4,0.6);
+  \foreach \yy in {2.5,1.25,0} \draw[line width=0.6pt] (1,\yy) rectangle (4,\yy+0.6);
+  \node[left,align=right,inner sep=9pt] at (1,2.8) {\textbf{(a) Before this paper}\\[-1pt]\scriptsize Smale \cite{Smale1981}; Jatar and Ng \cite{JatarNg2026b}};
+  \node[left,align=right,inner sep=9pt] at (1,1.55) {\textbf{(b) This paper}\\[-1pt]\scriptsize Theorem~\ref{thm:intro}};
+  \node[left,align=right,inner sep=9pt] at (1,0.3) {\textbf{(c) Later}\\[-1pt]\scriptsize Goel \cite{GoelK4}};
+  \node at (2.6,2.8) {$1.1018<K^*\le4$};
+  \node at (2.6,1.55) {$1.1559<K^*\le4$};
+  \node at (2.6,0.3) {all values below $4$ ruled out};
+  \filldraw[fill=white,draw=black,line width=0.8pt] (1,2.8) circle (3.2pt);
+  \node[star,star points=5,star point ratio=2.25,fill=holdsK,draw=black,line width=0.7pt,inner sep=2.8pt] at (4,0.3) {};
+  \node[right,inner sep=10pt] at (4,0.3) {$K^*=4$};
+  \draw[line width=0.6pt] (1,-0.3) -- (4,-0.3);
+  \foreach \kk in {1,2,3,4} \draw[line width=0.6pt] (\kk,-0.23) -- (\kk,-0.37) node[below,font=\footnotesize] {$\kk$};
+\end{tikzpicture}
+\caption{What is known about $K^*$, to scale. Each bar runs from $1$, the value Smale conjectured (white dot), to $4$, his upper bound of
+1981. Red marks the values that are ruled out, bold red those that this paper rules out first, and grey the values that remained
+possible. The green star is the value $K^*=4$, which the author proved after the first version of this paper~\cite{GoelK4}.}\label{fig:known}
+\end{figure}
 
 \subsection*{Smale's mean value problem}
 For $d\ge2$ let $\mathcal P_d$ be the set of complex polynomials $p$ of degree $d$ with $p(0)=0$ and $p'(0)=1$. Every critical point
@@ -90,13 +121,14 @@ computer-assisted proof for $d=5$~\cite[Sect.~1]{Crane2007}. Every later improve
 hyperbolic metric~\cite{BeardonMindaNg2002}; Conte, Fujikawa and Lakic proved $K(d)\le4(d-1)/(d+1)$ using Bieberbach's bound for
 the second coefficient of univalent functions~\cite{ConteFujikawaLakic2007}; Fujikawa and Sugawa combined the two
 methods~\cite{FujikawaSugawa2006}; and Crane proved $K(d)<4-2.263/\sqrt d$ for $d\ge8$~\cite{Crane2007}. All these bounds tend to $4$
-as $d\to\infty$, so $4$ is still the best known upper bound for $K^*$. Crane also showed that $K(d)$ is nondecreasing in
+as $d\to\infty$, so none of them improves the bound $K^*\le4$ for the constant itself; in fact $K^*=4$~\cite{GoelK4}. Crane also showed that $K(d)$ is nondecreasing in
 $d$~\cite{Crane2006}.
 
 Smale's conjecture is false: a proof that $K^*>1$ was made public in September 2026~\cite{LeanMVP2026};
 it shows that some $p$ has $m(p)>1$, but does
-not make the degree of $p$ explicit. Jatar and Ng~\cite{JatarNg2026b} then recast the problem in terms of pairs of a univalent map
-of the unit disk and a finite Blaschke product (Section~\ref{sec:pairs}) and proved
+not make the degree of $p$ explicit. Jatar and Ng~\cite{JatarNg2026b} then recast the problem in terms of pairs of a univalent (holomorphic and injective) map
+of the unit disk and a finite Blaschke product, that is, a constant of modulus $1$ times a product of finitely many conformal automorphisms of the
+disk (Section~\ref{sec:pairs}), and proved
 \[
   K^*\ge\sqrt{8081/6656}=1.1018586\ldots;
 \]
@@ -104,7 +136,7 @@ this bound comes from an explicit pair. (In~\cite{JatarNg2026b},
 $m(p)$, $K(d)$ and $K^*$ are written $S(P)$, $\mathcal M_d$ and $\mathcal M$.) Adamczewski and Colbrook~\cite{AdamczewskiColbrook2026} explain the mechanism behind the proof in~\cite{LeanMVP2026} and give an explicit polynomial $p$ of degree $29\,984$ with $m(p)>1.0000004$, verified by interval arithmetic; it gives $K(d)>1$ for every $d\ge29\,984$.
 
 \subsection*{Main result}
-The table compares the best earlier bounds with ours.
+The table and Figure~\ref{fig:known} compare the best earlier bounds with ours.
 
 \begin{center}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.48\textwidth}@{\hspace{0.04\textwidth}}>{\raggedright\arraybackslash}p{0.45\textwidth}@{}}
@@ -119,23 +151,6 @@ $K(d)>1.1018$ for all large $d$~\cite[Thm.~1.3]{JatarNg2026b} & $K(d)>1.1559837$
 \end{tabular}
 \end{center}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[x=3.6cm,y=1cm,font=\small]
-  \foreach \yy/\bound/\name in {1.05/0.1018586/known before this work: $K^*>1.1018$, 0/0.1559837/this work: $K^*>1.1559$} {
-    \fill[black!55] (0,\yy) rectangle (\bound,\yy+0.42);
-    \fill[pattern=north east lines,pattern color=black!45] (\bound,\yy) rectangle (3,\yy+0.42);
-    \draw (0,\yy) rectangle (3,\yy+0.42);
-    \node[above right,inner sep=1pt] at (0,\yy+0.44) {\name};
-    \node[fill=white,inner sep=1.5pt] at (1.55,\yy+0.21) {$K^*$ lies somewhere here};
-    \node[left,inner sep=3pt] at (0,\yy+0.21) {$1$};
-    \node[right,inner sep=3pt] at (3,\yy+0.21) {$4$};
-  }
-\end{tikzpicture}
-\caption{What is known about $K^*$, to scale. Each bar runs from $1$, the value Smale conjectured, to $4$, his upper bound of 1981.
-The dark part is excluded by the best lower bound; the hatched part is left open.}\label{fig:known}
-\end{figure}
-
 \begin{theorem}\label{thm:intro}
 Smale's mean value constant satisfies $K^*\ge\sqrt\Lambda$, where $\Lambda$ is the rational number
 \[
@@ -145,10 +160,12 @@ Smale's mean value constant satisfies $K^*\ge\sqrt\Lambda$, where $\Lambda$ is t
 and $\sqrt\Lambda=1.15598372919\ldots$; in particular $K^*>1.1559837$, and $K(d)>1.1559837$ for all sufficiently large $d$.
 \end{theorem}
 
-The bound comes from a single explicit admissible pair $(W,B)$ in the sense of Jatar and Ng (Definition~\ref{def:admissible}), with $B$
-of degree two. We build it from a polynomial $Q$ of degree $18$, whose derivative has a zero of order $5$ at $z=1$, by a
-construction of Jatar and Ng~\cite[Lemma~6.2]{JatarNg2026b} that we extend from one zero of $B$ to several (Lemma~\ref{lem:kzero}). The coefficients of $Q$ and the zeros of $Q$ used in the construction are Gaussian rationals. That the
-pair has the required properties reduces, by Dieudonn\'e's univalence criterion and the Schur--Cohn test, to four finite checks
+The bound comes from a single explicit \emph{admissible pair} $(W,B)$ in the sense of Jatar and Ng (Definition~\ref{def:admissible}): $W$ is
+a univalent map of the unit disk with $W(0)=0$ and $W'(0)=1$, $B$ is a finite Blaschke product with $B(0)>0$, and the derivative of $WB$
+has no zero in the disk. Every such pair gives $K^*\ge1/B(0)$ (Theorem~\ref{thm:JN}). Our $B$ has degree two: it is a product of two
+automorphisms of the disk. We build the pair from a polynomial $Q$ of degree $18$, whose derivative has a zero of order $5$ at $z=1$, by a
+construction of Jatar and Ng~\cite[Lemma~6.2]{JatarNg2026b} that we extend from one zero of $B$ to several (Lemma~\ref{lem:kzero}). The coefficients of $Q$ and the zeros of $Q$ used in the construction are Gaussian rationals, that is, numbers $r+si$ with $r,s\in\mathbb Q$. That the
+pair has the required properties reduces, by Dieudonn\'e's univalence criterion and the Schur--Cohn test for zeros in the closed disk (both recalled in Section~\ref{sec:certificate}), to four finite checks
 (Lemma~\ref{lem:certify}); the main check says that a certain polynomial of degree $578$ in one real variable has no zero in $[-1,1]$.
 All four checks are made in exact arithmetic, on the exact data printed in Section~\ref{sec:pair}. An expanded version of this paper, with further results, is posted on Zenodo~\cite{GoelLong}.
 
@@ -193,7 +210,7 @@ $\D$, since every critical point $\beta$ of $p$ has $|q(\beta)|\ge m(p)>R$ and s
 with $1/B(0)=R$; letting $R\to m(p)$ gives $m(p)\le\sup_k\sigma_k$. This also holds when $m(p)\le1$, since the admissible
 pair $W(w)=w$, $B=1$ gives $\sigma_k\ge1$ for every $k$. Hence $K^*\le\sup_k\sigma_k$. Theorem~\ref{thm:JN}
 goes the other way, so $K^*=\sup_k\sigma_k$~\cite[Thm.~1.2]{JatarNg2026b}. From a given pair, Jatar and Ng build polynomials $p$ with $m(p)$ close to $1/B(0)$, using Runge's theorem and Hilbert's lemniscate
-theorem.
+theorem, which approximates Jordan curves by level curves of $|f|$ with polynomials $f$.
 \end{remark}
 
 
@@ -402,6 +419,14 @@ $0.0123$ of $1$, named in the text; the small crosses are the other seven. Right
 computed numerically and shown without its scale. The dot is $H(b)=0$, next to the tip of a narrow inlet whose two sides almost touch (Remark~\ref{rem:margins}).}\label{fig:pair}
 \end{figure}
 
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig_margin.pdf}
+\caption{The margin of $P_c$, that is, the distance from the unit circle to the nearest zero of $P_c$ (Remark~\ref{rem:margins}), computed numerically for $0\le c\le1$ and drawn on a logarithmic scale. Since
+$P_{-c}(w)=P_c(-w)$, the curve for $-1\le c\le0$ is the mirror image of this one. Check (R) proves that the curve never reaches $0$. Its
+deep dips are the places where zeros of $P_c$ are pushed against the circle.}\label{fig:margin}
+\end{figure}
+
 \begin{theorem}\label{thm:main}
 For these data, (D), (C) with $Z=(z-1)^5$, (R) and (S) of Lemma~\ref{lem:certify} hold, with $k=2$ and $n=18$. Hence the pair
 $(W,B)$ of Lemma~\ref{lem:kzero} is admissible, $\deg B=2$, and $1/B(0)^2=J(a_1,b)\,J(a_2,b)=\Lambda$, the rational number of
@@ -451,14 +476,6 @@ two points of the boundary curve of $H(\D)$ nearly coincide. Numerically, at the
 inlet of Figure~\ref{fig:pair}, whose two sides almost touch.
 \end{remark}
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.86\textwidth]{figures/fig_margin.pdf}
-\caption{The margin of $P_c$, that is, the distance from the unit circle to the nearest zero of $P_c$ (Remark~\ref{rem:margins}), computed numerically for $0\le c\le1$ and drawn on a logarithmic scale. Since
-$P_{-c}(w)=P_c(-w)$, the curve for $-1\le c\le0$ is the mirror image of this one. Check (R) proves that the curve never reaches $0$. Its
-deep dips are the places where zeros of $P_c$ are pushed against the circle.}\label{fig:margin}
-\end{figure}
-
 The degree statement of Theorem~\ref{thm:intro} rests on the monotonicity of $K(d)$, which is due to
 Crane~\cite{Crane2006} (see also~\cite[proof of Cor.~4.6]{JatarNg2026b}); we include the short proof.
 
@@ -494,6 +511,8 @@ $K(d)>A$ for every $d\ge d_0$.
 The proof gives no explicit value of $d_0$, since Theorem~\ref{thm:JN} does not bound the degree of the polynomial it gives. Theorem~\ref{thm:main} and Corollary~\ref{cor:Kd} prove Theorem~\ref{thm:intro}.
 
 \section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
 The author is immensely grateful to Edward Crane for mentorship, and for feedback and suggestions that greatly improved this work
 and its exposition.
 
@@ -501,7 +520,7 @@ and its exposition.
 {\raggedright
 \begin{thebibliography}{99}
 \bibitem{LeanMVP2026} T.~Adamczewski, Smale's mean value conjecture ($K = 1$): disproof, GitHub
-  repository, \url{https://github.com/tadamcz/mean-value-problem}, 2026.
+  repository, 2026, \url{https://github.com/tadamcz/mean-value-problem}
 \bibitem{AdamczewskiColbrook2026} T.~Adamczewski and M.~J.~Colbrook, From boundary geometry to counterexamples in Smale's mean
   value problem, arXiv:2610.36158v1, 2026.
 \bibitem{BeardonMindaNg2002} A.~F.~Beardon, D.~Minda and T.~W.~Ng, Smale's mean value conjecture and the hyperbolic metric,
@@ -516,8 +535,11 @@ and its exposition.
   d'une variable complexe, \emph{Ann. Sci. \'Ecole Norm. Sup. (3)} \textbf{48} (1931), 247--358.
 \bibitem{FujikawaSugawa2006} E.~Fujikawa and T.~Sugawa, Geometric function theory and Smale's mean value conjecture, \emph{Proc.
   Japan Acad. Ser. A Math. Sci.} \textbf{82} (2006), no.~7, 97--100.
-\bibitem{GoelLong} D.~Goel, Smale's mean value constant (1981) exceeds 1.1559, and other miscellanea, Zenodo, 2026,
-  \url{https://doi.org/10.5281/zenodo.23597020}.
+\bibitem{GoelK4} D.~Goel, Smale's mean value constant (1981) equals 4, 2026, Hexagon \url{https://hexagonmath.org/2611.00282} and
+  Zenodo \url{https://doi.org/10.5281/zenodo.24069884} with Palomar entry
+  \url{https://palomar-registry.org/entry?id=PALOMAR-2026-11-12-000015&version=1}
+\bibitem{GoelLong} D.~Goel, Smale's mean value constant (1981) exceeds 1.1559, and other miscellanea, 2026,
+  Hexagon \url{https://hexagonmath.org/2611.00306} and Zenodo \url{https://doi.org/10.5281/zenodo.23597020}
 \bibitem{JatarNg2026b} A.~Jatar and T.~W.~Ng, Smale's mean value constant and admissible univalent Blaschke pairs,
   arXiv:2610.21472v2, 2026.
 \bibitem{Marden} M.~Marden, \emph{Geometry of Polynomials}, 2nd ed., Math. Surveys 3, Amer. Math. Soc., Providence, RI, 1966.
