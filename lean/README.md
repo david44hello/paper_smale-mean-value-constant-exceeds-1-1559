@@ -1,3 +1,17 @@
+<!-- LIVE-LINKS-START -->
+**Checked by two separate proof checkers: Lean 4 and nanoda. Statements compared with Comparator.**
+
+All main theorems of the paper are proved using only Lean's three standard axioms, with no external results assumed.
+
+| Check | What it tells the reader | Result |
+|---|---|---|
+| Lean 4 | every step of the proofs is correct | passed |
+| nanoda | a second proof checker, written independently, agrees with Lean | passed |
+| Comparator | the theorems that are proved are exactly the ones we state | passed |
+
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_smale-mean-value-constant-exceeds-1-1559/
+<!-- LIVE-LINKS-END -->
+
 # Lean 4 formalization: Smale's mean value constant (1981) exceeds 1.1559
 
 This folder proves Theorems 1.1, 2.2 and 5.1 and Remark 2.3 of the paper, and the other numbered results: Lemmas 3.1, 4.1, 4.2, 4.3 and 5.3 and Corollary 5.4.
