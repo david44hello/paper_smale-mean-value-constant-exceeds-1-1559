@@ -3,25 +3,25 @@ project:
   name: >-
     Smale's mean value constant (1981) exceeds 1.1559
   description: >-
-    Four compared theorems of the paper: Theorems 1.1, 2.2 and 5.1 and Remark 2.3. No theorem has a hypothesis
-    from the literature or from a computation. P_d is the set of polynomials p of degree d with p(0) = 0 and
-    p'(0) = 1, m(p) is, for d >= 2, the least |p(b)|/|b| over the critical points b of p, K(d) is the supremum
-    of m(p) over P_d, and K* is the supremum of K(d) over d >= 2. An admissible pair (W, B) is a univalent
-    function W on the unit disk with W(0) = 0 and W'(0) = 1 and a finite Blaschke product B with B(0) > 0 such
-    that (WB)' has no zero in the disk. (Theorem 1.1) A real number K satisfies |(P(z) - P(w))/(z - w)| <= K
-    |P'(z)| for every polynomial P of degree at least 2, every z with P'(z) not 0 and some critical point w of
-    P if and only if K* <= K. And K* >= sqrt(L) for an explicit rational number L with sqrt(L) =
-    1.15598372919..., so K* > 1.1559837, and K(d) > 1.1559837 for all large d. (Theorem 2.2, Jatar and Ng) For
-    every admissible pair and every A < 1/B(0) there is a polynomial p in some P_d, d >= 2, with m(p) > A, so
-    K* >= 1/B(0). (Remark 2.3, Jatar and Ng) K* is the supremum over k of sigma_k, where sigma_k is the
-    supremum of 1/B(0) over the admissible pairs with deg B <= k. (Theorem 5.1) For thirteen explicit Gaussian
-    rationals b, a_1, a_2, rho_1, ..., rho_10 there are a monic quadratic polynomial G and a monic polynomial
-    Q of degree 18 with Q' = 18 (z - 1)^5 G(z) prod (z - rho_j) and Q(b) = Q(a_1) = Q(a_2) = 0, and the pair
-    that Lemma 3.1 builds from them is admissible with deg B = 2 and 1/B(0)^2 = J(a_1, b) J(a_2, b) = L. (In
-    the library, not compared) Lemmas 3.1, 4.1, 4.2, 4.3 and 5.3, Corollary 5.4, Dieudonne's criterion, and
-    the facts (D), (C), (R) and (S) of Theorem 5.1. The facts (C), (R) and (S) are proved in another way than
-    in the paper. For (R) and (S) Lean's kernel checks with integers that the image of the unit circle under
-    the polynomial H is a simple curve. (C) follows from the ten numbers rho_j and the two zeros of G.
+    Four compared theorems of the paper: Theorems 1.1, 2.2 and 5.1 and Remark 2.3. No theorem has a hypothesis from
+    the literature or from a computation. P_d is the set of polynomials p of degree d with p(0) = 0 and p'(0) = 1,
+    m(p) is, for d >= 2, the least |p(b)|/|b| over the critical points b of p, K(d) is the supremum of m(p) over P_d,
+    and K* is the supremum of K(d) over d >= 2. An admissible pair (W, B) is a univalent function W on the unit disk
+    with W(0) = 0 and W'(0) = 1 and a finite Blaschke product B with B(0) > 0 such that (WB)' has no zero in the disk.
+    (Theorem 1.1) A real number K satisfies |(P(z) - P(w))/(z - w)| <= K |P'(z)| for every polynomial P of degree at
+    least 2, every z with P'(z) not 0 and some critical point w of P if and only if K* <= K. And K* >= sqrt(L) for an
+    explicit rational number L with sqrt(L) = 1.15598372919..., so K* > 1.1559837, and K(d) > 1.1559837 for all large
+    d. (Theorem 2.2, Jatar and Ng) For every admissible pair and every A < 1/B(0) there is a polynomial p in some P_d,
+    d >= 2, with m(p) > A, so K* >= 1/B(0). (Remark 2.3, Jatar and Ng) K* is the supremum over k of sigma_k, where
+    sigma_k is the supremum of 1/B(0) over the admissible pairs with deg B <= k. (Theorem 5.1) For thirteen explicit
+    Gaussian rationals b, a_1, a_2, rho_1, ..., rho_10 there are a monic quadratic polynomial G and a monic polynomial
+    Q of degree 18 with Q' = 18 (z - 1)^5 G(z) prod (z - rho_j) and Q(b) = Q(a_1) = Q(a_2) = 0, and the pair that
+    Lemma 3.1 builds from them is admissible with deg B = 2 and 1/B(0)^2 = J(a_1, b) J(a_2, b) = L, where J(a, b) = 1
+    + (1 - |a|^2)(1 - |b|^2)/|a - b|^2. (In the library, not compared) Lemmas 3.1, 4.1, 4.2, 4.3 and 5.3, Corollary
+    5.4, Dieudonne's criterion, and the facts (D), (C), (R) and (S) of Theorem 5.1. The facts (C), (R) and (S) are
+    proved in another way than in the paper. For (R) and (S) Lean's kernel checks with integers that the image of the
+    unit circle under the polynomial H is a simple curve. (C) follows from the ten numbers rho_j and the two zeros of
+    G.
   authors: [Dave Goel]
   license: Apache-2.0
   responsible_maintainers: [Dave Goel]
