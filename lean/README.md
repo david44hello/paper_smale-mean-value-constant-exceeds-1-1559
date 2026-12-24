@@ -1,3 +1,18 @@
+<!-- LIVE-LINKS-START -->
+**Checked by three separate proof checkers: Lean 4, nanoda and con-ron. Statements compared with Comparator. Registered on Palomar: [PALOMAR-2026-12-24-000285](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000285&version=1).**
+
+All main theorems of the paper are proved using only Lean's three standard axioms, with no external results assumed.
+
+| Check | What it tells the reader | Result |
+|---|---|---|
+| Lean 4 | every step of the proofs is correct | passed |
+| nanoda and con-ron | two other proof checkers, written independently, agree with Lean | passed |
+| Comparator | the theorems that are proved are exactly the ones we state | passed |
+| Palomar | a public registry of Lean proofs, which ran these checks again | registered December 24, 2026 |
+
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_smale-mean-value-constant-exceeds-1-1559/
+<!-- LIVE-LINKS-END -->
+
 # Lean 4 formalization: Smale's mean value constant (1981) exceeds 1.1559
 
 This folder proves Theorems 1.1, 2.2 and 5.1 and Remark 2.3 of the paper, and the other numbered results: Lemmas 3.1, 4.1, 4.2, 4.3 and 5.3 and Corollary 5.4.
